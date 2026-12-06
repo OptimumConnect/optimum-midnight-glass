@@ -1,0 +1,7 @@
+interface:
+  display_name: "Optimum Midnight Glass"
+  short_description: "Reference-driven glass UI redesign with functional preservation"
+  brand_color: "#A5B4FC"
+  default_prompt: "Use $optimum-midnight-glass to match the approved visual reference, preserve existing content and behavior, and verify the result locally."
+policy:
+  allow_implicit_invocation: true

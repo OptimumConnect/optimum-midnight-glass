@@ -4,18 +4,29 @@
 
 [Русская версия](README.ru.md) · [Skill instructions](SKILL.md) · [License](LICENSE.md)
 
+**Skill v0.3.0 · Agent Skills · Codex / Claude Code · CC BY 4.0**
+
+[Installation](#installation--codex-and-claude-code) · [Capabilities](#what-the-skill-does) · [Visual examples](#visual-direction)
+
 ![Midnight Glass dashboard — rendered prototype](images/dashboard.webp)
 
 Midnight Glass brings a disciplined dark-navy visual language, frosted navigation, dimensional illustrations and restrained interaction design to existing web applications. It was developed for the Optimum Connect design exploration and is shared as a standalone set of instructions for AI coding assistants and designers.
 
 ## What the skill does
 
-- Preserve existing routes, content, controls, permissions and business logic while changing the visual layer.
-- Recreate an approved visual target rather than invent a generic dashboard.
-- Use reusable navy-glass tokens, consistent icon treatments and original, independent illustration assets.
-- Support collapsible navigation, accessible states, light/dark themes, responsive layouts and reduced motion.
-- Review rendered screenshots and exercise existing interactions before sign-off.
-- Keep work isolated from production, sensitive data and unapproved paid services.
+| Capability | What the agent is instructed to deliver |
+| --- | --- |
+| Reference-to-code | Reproduce an approved screenshot or design in real, editable frontend components. |
+| Visual-only redesign | Preserve routes, labels, data, forms, actions, permissions and business rules. |
+| Midnight Glass system | Reusable dark-navy tokens, matte glass, controlled highlights, consistent icons and accessible typography. |
+| Independent illustrations | Ring, globe, phone, paper plane and other approved assets with clean edges and correct transparency. |
+| Navigation and motion | Floating collapsible sidebar, accessible interactions and restrained transitions. |
+| Responsive themes | Desktop, tablet, mobile, light/dark themes and reduced-motion behavior. |
+| Anti-slop refinement | Apply Taste Skill, Unslop and Frontend Design principles without overriding the approved design. |
+| Visual and functional QA | Compare rendered screenshots and exercise existing controls locally when browser tools are available. |
+| Safe implementation | Isolate changes, avoid production data and unapproved paid tools, report evidence and limitations. |
+
+Suitable for dashboards, account portals, SaaS interfaces, landing pages and Telegram Mini Apps. Works with existing HTML/CSS/JS or component frameworks such as React, Vue and Svelte; no framework migration is required. Capabilities are agent instructions, not built-in rendering or test automation.
 
 ## Visual direction
 
@@ -37,13 +48,80 @@ Artwork belongs inside the design, not behind every button. Keep navigation, typ
 
 The mobile and desktop screenshots above are from the standalone v0.2 prototype. The final image is a **generated visual concept**, not a production screenshot. Displayed values are examples for design review; they should not be used to infer live service state. The prototype is not a verified production integration.
 
-## Use the skill
+## Installation — Codex and Claude Code
 
-Read [SKILL.md](SKILL.md) and supply it to your assistant with an approved screenshot, the corresponding UI source and the functional constraints. In an environment supporting local agent skills, add the standalone skill folder to that environment's documented skill directory. In ordinary chat, attach the instructions as reference material. No package installation, API key, or external script is required to read the skill.
+The repository root is a single Agent Skills-compatible skill folder. Install it into an existing agent environment. No extra API key, npm dependency or MCP server is required by Midnight Glass itself.
+
+### Quick install (optional Skills CLI)
+
+With Node.js 22.20+ and npm installed, run from your target project:
+
+```bash
+npx skills add https://github.com/OptimumConnect/optimum-midnight-glass --skill optimum-midnight-glass -a codex
+# Or install for Claude Code:
+npx skills add https://github.com/OptimumConnect/optimum-midnight-glass --skill optimum-midnight-glass -a claude-code
+```
+
+Add `-g` for personal/global installation. This uses the third-party [Skills CLI](https://github.com/vercel-labs/skills); review it before running. For a Git-only installation, use the commands below.
+
+### Codex — Git-only installation
+
+From your target project's root (Bash, macOS, Linux, WSL or Git Bash):
+
+```bash
+mkdir -p .agents/skills
+git clone https://github.com/OptimumConnect/optimum-midnight-glass.git .agents/skills/optimum-midnight-glass
+```
+
+For all local projects, replace `.agents/skills` in both commands with `"$HOME/.agents/skills"` as the directory prefix. Start Codex or reload/restart it if the skill is missing. In Codex CLI/IDE, use `/skills` or type:
+
+```text
+$optimum-midnight-glass Redesign this dashboard to match the attached reference. Preserve every existing function and verify locally.
+```
+
+### Claude Code — Git-only installation
+
+From your target project's root:
+
+```bash
+mkdir -p .claude/skills
+git clone https://github.com/OptimumConnect/optimum-midnight-glass.git .claude/skills/optimum-midnight-glass
+```
+
+For all local projects use `$HOME/.claude/skills` instead. Start Claude Code; find it in `/skills` or invoke:
+
+```text
+/optimum-midnight-glass Match the attached reference without changing existing content or business logic. Verify the result locally.
+```
+
+### Windows PowerShell (Git required)
+
+Run from the target project's root. Choose the destination for your agent:
+
+```powershell
+$dir = ".agents/skills/optimum-midnight-glass" # Codex
+# $dir = ".claude/skills/optimum-midnight-glass" # Claude Code
+New-Item -ItemType Directory -Force (Split-Path $dir) | Out-Null
+git clone https://github.com/OptimumConnect/optimum-midnight-glass.git $dir
+```
+
+For a personal installation, use `$HOME/.agents/skills/optimum-midnight-glass` or `$HOME/.claude/skills/optimum-midnight-glass` as `$dir`. Use the appropriate Windows home directory, not the Windows path from WSL.
+
+### Update and verify
+
+For a Git clone, review upstream changes and run `git -C .agents/skills/optimum-midnight-glass pull --ff-only` (substitute your actual installation path). For a Skills CLI install, use its documented `npx skills update` command. Do not clone over an existing directory. To remove a skill, remove only its installed folder or use the installer that created it.
+
+Verify that the installed directory contains `SKILL.md`, `references/` and (for Codex metadata) `agents/openai.yaml`. Open the skill list and try an explicit invocation with a harmless local UI task. Do not disable sandboxing. Cloud sessions need the skill available in their own environment; local global installs do not automatically carry over.
+
+Docs: [Codex skills](https://developers.openai.com/codex/skills) · [Claude Code skills](https://code.claude.com/docs/en/skills) · [Agent Skills specification](https://agentskills.io/specification).
+
+### Use without installation
+
+In ordinary chat, attach [SKILL.md](SKILL.md) and relevant files from [references/](references/) with an approved reference and the target frontend source. The other referenced skills and image/browser tools are optional, not installed by Midnight Glass.
 
 Example brief:
 
-> Apply Optimum Midnight Glass to this existing dashboard. Match the approved screenshot, preserve every route, field, action and state, create independent illustrations, and verify the resulting UI in an isolated browser. Do not modify the backend or deploy.
+> Apply Optimum Midnight Glass to this existing dashboard. Match the approved screenshot, preserve every route, field, action and state, create independent illustrations when tools permit, and verify the resulting UI in an isolated browser. Do not modify the backend or deploy.
 
 ## Workflow
 

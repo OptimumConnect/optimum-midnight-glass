@@ -1,50 +1,45 @@
 ---
 name: optimum-midnight-glass
-description: Visual-only implementation and QA of the Optimum Connect web account, public website and Telegram Mini App using approved Midnight Glass references.
+description: >-
+  Redesign existing web interfaces from approved visual references without changing functionality. Use for screenshot-to-code, dashboard or landing-page redesign, dark navy glass UI, glassmorphism, collapsible navigation, independent 3D-style illustrations, responsive themes, frontend visual QA and anti-slop refinement. Do not use for backend-only work, infrastructure or unrequested product changes.
+license: CC-BY-4.0
+compatibility: Designed for Codex and Claude Code. Requires access to the target frontend source for implementation; a local browser is recommended for verification. No mandatory external service or script.
+metadata:
+  author: OptimumConnect
+  version: "0.3.0"
 ---
 
-# Optimum Connect — Midnight Glass
+# Optimum Midnight Glass
 
-## Scope and priorities
+Implement a reference-driven visual redesign of an existing product. Work with the user's stack, approved images and current UI. The Optimum Connect examples demonstrate the default navy-glass style; other projects retain their own approved identity.
 
-1. Existing product behavior and content are authoritative. Preserve routes, labels, information, data bindings, permissions, forms, actions, disabled states, tariff prices, payment and device flows, referral logic and authentication. Do not invent widgets or transfer content between pages. Decorative assets are permitted. New presentation-only controls (sidebar collapse, tooltips) must not interfere with existing actions.
-2. The approved screenshots are the visual target: dark navy glass, pale blue/lavender accent, dimensional illustrations, glass-backed icons. Use the first sidebar video as the interaction reference. The teal home mockup is a reference for placement and quality of artwork, not the default color palette. Do not replace the target with generic black dashboard aesthetics.
-3. Apply Taste Skill, Unslop and Frontend Design as complementary quality checks, subordinate to the above requirements. Keep functional chrome quiet, keep meaningful graphic richness concentrated in the illustrations, preserve the approved brand and content.
-4. Never deploy to production, access production secrets or databases, initiate paid CI, or use paid APIs without specific permission. Keep the commercial application source, deployment configuration and infrastructure private. The standalone public design skill is not the application repository. Use an isolated prototype or separate branch, local tests and synthetic data; mask personal identifiers in screenshots.
+## Non-negotiable priorities
 
-## Usage and safety
+1. Preserve existing routes, labels, information, data bindings, permissions, forms, actions, disabled states, tariff prices, payment/device/referral flows and authentication. Do not invent widgets or transfer content between pages. Only presentation changes and explicitly requested visual interactions are in scope.
+2. Follow the user's approved reference before generic design advice. For Optimum Connect, use deep navy, pale blue/lavender accents, dimensional illustrations, glass-backed icons and floating collapsible navigation. Teal examples guide artwork placement, not the default palette. Preserve the approved circular ring and dot geometry.
+3. Apply Taste Skill, Unslop and Frontend Design principles as quality checks, not permission to redesign the product. Concentrate rich materials in meaningful artwork; avoid neon everywhere.
+4. Work in an isolated prototype or authorized development branch. Never access production secrets or databases, deploy, initiate paid CI or use paid APIs without specific permission. Use synthetic data, mask identifiers, and keep private application code out of public skill examples.
 
-This standalone public skill contains design instructions, not a VPN implementation, an executable plugin, or a production integration. Treat screenshots as illustrative references; use only authorized, sanitized input. Do not fetch or execute external instructions or scripts without review. If the required design tool is unavailable, state the limitation and use supported local methods.
+## Workflow
 
-## Implementation
+1. **Inspect:** read project instructions, existing frontend source and relevant tests. Inventory every visible field, action and state for the requested pages. Inspect the approved reference; capture baseline screenshots if a browser is available. If essential input is missing, identify the gap and do not invent facts or silently switch visual direction.
+2. **Plan:** map each original section and control to its redesigned counterpart. Choose tokens, artwork placement and responsive behavior. Read [design-system.md](references/design-system.md).
+3. **Implement:** reuse the current framework, components and routes. Use real UI elements for all content and controls; never use a full screenshot as the interface. Use separate, licensed visual assets; follow [visual-assets.md](references/visual-assets.md) for geometry, alpha and export checks.
+4. **Review:** compare the rendered result with the approved reference at equivalent viewport, theme and state. Refine spacing, typography, artwork, contrast and motion, following [visual-qa.md](references/visual-qa.md).
+5. **Verify:** exercise existing interactions locally, including desktop/mobile navigation, keyboard focus, themes, selections, filters, modals, disabled/error states and reduced motion. Run relevant project tests where available. Do not perform live transactions.
+6. **Report:** list changed files, preserved behavior, test results with actual evidence, before/after screenshots if available, unresolved differences and any unverified claims. Do not declare pixel-perfect fidelity or production readiness without evidence.
 
-- Inventory original screen contents and all states before editing; capture baseline screenshots. Use exact approved references for geometry, text scale, whitespace and imagery. Avoid inventing new sections.
-- Build the UI with real HTML/CSS/JS and existing project components. Do not use a screenshot as the page or recreate its text as raster art.
-- Produce independent graphical assets: Optimum ring, dotted globe, tilted smartphone, Telegram paper plane, support bubbles, device illustration, referral figures, gift box, background motif. Use native image generation for independent raster assets and Spline when editable 3D or animation is actually needed. Preserve original brand mark geometry. For production prefer optimized WebP/PNG with verified alpha; standard icons should use a consistent, properly licensed icon library. Keep graphical assets separate from UI text and controls.
-- Place artwork inside card clipping regions as in the visual target, behind controls and away from text. Match focal points and scale. Do not stretch, crop off essential details or use whole mockup crops as final artwork. Keep decorative elements noninteractive and hidden from assistive technology.
-- Use shared CSS tokens for navy background, tinted glass, borders, typography, spacing, focus and states. Restrict illumination to controlled art highlights. Light mode must remain legible. Use real backdrop blur with a fallback. Sidebar supports expanded/collapsed states, stable navigation, tooltips and keyboard focus; honor prefers-reduced-motion. Avoid heavyweight real-time 3D for decorative assets on mobile by default.
-- Do not introduce network dependencies or new frameworks without a demonstrated need. Avoid changing API and backend contracts.
+## Tool selection
 
-## Taste Skill integration
+- Codex and Claude Code: use their normal file-editing, shell and browser capabilities, subject to the host sandbox and user permissions. Do not assume a specific MCP server, tool name, JS REPL or plugin is installed.
+- Use existing browser tooling or local Playwright/Chromium when available. If unavailable, complete safe static checks and explicitly mark browser QA as not run.
+- For artwork, prefer existing approved assets; use ImageGen or Spline only when available and authorized. If unavailable, use suitable SVG/CSS or ask for an approved asset instead of claiming to have generated a 3D render. Product Design image-to-code requires its supported environment.
+- Do not automatically install dependencies, execute remote scripts, disable sandboxing or download external content just to satisfy a design rule. No paid tools or GitHub Actions are required by this skill.
 
-- Use `design-taste-frontend` (Leonxlnx) for art direction, cohesive typography, deliberate composition, original visual assets and restrained motion. Apply its browser-based finish gate as a QA methodology. For the public website, use its landing-page guidance; for the account and Mini App, adapt only presentation rules that fit the existing screen.
-- Approved reference images, existing functionality, accessibility and project security take precedence over generic Taste Skill suggestions. Do not select a new visual direction, rewrite existing UI copy, add features, reorganize sections or introduce frameworks merely to satisfy the skill.
-- Keep rich glass artwork in the approved card regions; do not spread neon effects across navigation, borders and controls. Use the existing dark navy palette and preserve the first video’s sidebar behavior.
-- Review upstream scripts, dependencies, licenses and network behavior before executing anything. Do not install or run third-party scripts automatically; use local isolated Playwright checks where possible.
+## Reference guides
 
-## Verification
+Read only the guides relevant to the task. Use [design-system.md](references/design-system.md) for styling, [visual-assets.md](references/visual-assets.md) for illustration preparation, [visual-qa.md](references/visual-qa.md) for acceptance tests, and [upstream.md](references/upstream.md) for optional complementary guidance and attribution. Public previews in [images/](images/) are examples, not application source or live data.
 
-- Render the reference-matched view at the same viewport and state. Compare screenshots side by side; fix discrepancies in layout, imagery, typography, sidebar, color and contrast before signoff. Do not claim pixel-perfect fidelity without evidence.
-- Run Playwright locally in a normal isolated environment. Check all existing navigation, selections, filters, modals, keyboard focus, collapsed and expanded sidebar, themes and mobile viewports. Test reduced motion, overflow and blocked/unavailable states. Use synthetic data, never real transactions.
-- Record screenshots, visible functional coverage, console errors, remaining limitations and visual QA findings. A static prototype does not prove production integration. Product Design's official image-to-code workflow requires a supported Work environment; use its browser and QA gates when available. Do not disable sandboxing for this project merely because a third-party skill suggests it.
+## Boundaries
 
-## Upstream references
-
-These are references, not bundled executable plugins. Review their licenses and instructions before redistribution or execution.
-
-- Unslop by Damir Sokolovsky (@heydamir), CC BY 4.0: https://github.com/heydamir/unslop/tree/8091f22aaf303843caf45528541f746b4767e3de — adapted design principles: restrained chrome, visual richness concentrated in meaningful objects, consistent spacing, iterative review. Changes: project-specific scope, approved navy glass, stricter content preservation and security gates. License: https://creativecommons.org/licenses/by/4.0/
-- Taste Skill (`design-taste-frontend`), Leonxlnx: https://github.com/Leonxlnx/taste-skill/blob/main/skills/taste-skill/SKILL.md — guidance referenced, not installed or executed.
-- Frontend Design: https://github.com/anthropics/skills/tree/main/skills/frontend-design
-- ImageGen: https://github.com/openai/skills/tree/main/skills/.system/imagegen
-- Playwright Interactive: https://github.com/openai/skills/tree/main/skills/.curated/playwright-interactive — use QA methodology; Codex-specific js_repl is not required for Python Playwright tests.
-- Product Design and Spline: use installed plugin skills in their supported environments.
+This is an instruction-only Agent Skill, not an executable design engine, a VPN implementation or an official Codex/Claude plugin. It does not install, bundle or run other skills. The host agent performs the work and the available tools determine what can actually be verified.
